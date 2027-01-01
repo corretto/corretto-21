@@ -45,9 +45,7 @@ public class TimeZoneNameOrderTest {
     // its cached array and inherited by the child locale on a later lookup.
     private static final String[][] CASES = {
         {"Africa/Casablanca",  "fr-FR", "und", "false", "SHORT"},
-        {"Atlantic/St_Helena", "en-IN", "en",  "true",  "LONG"},
-        // en-GB exposes the issue with 11u's older CLDR data.
-        {"Atlantic/St_Helena", "en-GB", "en",  "true",  "LONG"},
+        {"Atlantic/St_Helena", "en-IN", "en",  "true",  "LONG"}
     };
 
     public static void main(String[] args) throws Exception {
@@ -74,8 +72,10 @@ public class TimeZoneNameOrderTest {
 
     private static String run(String[] c, boolean parentFirst)
             throws Exception {
-        // With the default providers, COMPAT fills in the names that the
-        // CLDR provider derives, so pass on -Djava.locale.providers=CLDR.
+        // JDK 23 and later remove the COMPAT locale provider. COMPAT
+        // fills in the names that the CLDR provider derives. We don't want that.
+        // Therefore, pass -Djava.locale.providers=CLDR so that only that provider
+        // is being used.
         List<String> cmd = new ArrayList<>();
         String providers = System.getProperty("java.locale.providers");
         if (providers != null) {
